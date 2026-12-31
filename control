@@ -1,0 +1,9 @@
+Package: com.example.skipadtweak
+Name: SkipAdTweak
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Generic iOS splash ad auto-skip tweak (inspired by Litiaotiao).
+Maintainer: Developer
+Author: Developer
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
