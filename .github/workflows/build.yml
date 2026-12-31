@@ -1,0 +1,34 @@
+name: Build SkipAdTweak
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: brew install ldid dpkg
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git ~/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+
+      - name: Build rootless deb & dylib
+        run: |
+          make package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
+          mkdir -p dist
+          cp packages/*.deb dist/
+          cp .theos/obj/debug/SkipAdTweak.dylib dist/ 2>/dev/null || cp .theos/obj/SkipAdTweak.dylib dist/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkipAdTweak-iOS
+          path: dist/*
